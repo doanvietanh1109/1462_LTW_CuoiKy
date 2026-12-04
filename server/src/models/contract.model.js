@@ -28,7 +28,16 @@ const contractSchema = new mongoose.Schema(
     tenantPhone: { type: String, required: true, trim: true },
     identityCard: { type: String, trim: true, default: "" },
     startDate: { type: Date, required: true },
-    endDate: { type: Date, default: null },
+    endDate: {
+      type: Date,
+      default: null,
+      validate: {
+        validator(endDate) {
+          return endDate == null || endDate > this.startDate;
+        },
+        message: "Ngày kết thúc phải sau ngày bắt đầu",
+      },
+    },
     actualEndDate: { type: Date, default: null },
     rentPrice: { type: Number, required: true, min: 0 },
     deposit: { type: Number, default: 0, min: 0 },
