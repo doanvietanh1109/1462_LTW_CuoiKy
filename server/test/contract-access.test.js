@@ -46,6 +46,35 @@ test("contract schema declares a unique partial index for active room occupancy"
   assert.ok(index, "expected a unique partial index on active contracts by room");
 });
 
+test("contract end date must be after start date but may be omitted", () => {
+  const contractFields = {
+    contractCode: "HD-TEST-001",
+    roomId: idA,
+    landlordId: idA,
+    tenantId: idB,
+    tenantName: "Tenant",
+    tenantEmail: "tenant@example.test",
+    tenantPhone: "0123456789",
+    startDate: new Date("2026-01-01"),
+    rentPrice: 1000,
+  };
+
+  const validContract = new Contract({
+    ...contractFields,
+    endDate: new Date("2026-02-01"),
+  });
+  assert.equal(validContract.validateSync(), undefined);
+
+  const openEndedContract = new Contract(contractFields);
+  assert.equal(openEndedContract.validateSync(), undefined);
+
+  const invalidContract = new Contract({
+    ...contractFields,
+    endDate: new Date("2025-12-31"),
+  });
+  assert.ok(invalidContract.validateSync().errors.endDate);
+});
+
 test("ending an old contract preserves a room assigned to its successor", async () => {
   const room = { _id: idA, status: "rented", tenant: { userId: idB } };
   originalRoomMethods.findById = Room.findById;
