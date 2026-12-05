@@ -49,8 +49,6 @@ git clone https://github.com/doanvietanh1109/1462_LTW_CuoiKy.git
 cd 1462_LTW_CuoiKy
 ```
 
-Lưu ý: Repository đang ở chế độ Private, cần được cấp quyền truy cập.
-
 ### Bước 2. Cài đặt Backend
 
 ```bash
