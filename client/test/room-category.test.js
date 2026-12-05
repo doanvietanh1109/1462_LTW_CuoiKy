@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normalizeRoomCategory, ROOM_CATEGORY } from "../src/utils/roomCategory.js";
+import { normalizeRoomCategory, ROOM_CATEGORY } from "../src/utils/roomCategory.ts";
 
 test("category normalization maps legacy generic category by known subtype title", () => {
   assert.equal(normalizeRoomCategory({ category: "Phòng trọ", title: "Phòng trọ tiện nghi T1-103" }), ROOM_CATEGORY.LODGING);
